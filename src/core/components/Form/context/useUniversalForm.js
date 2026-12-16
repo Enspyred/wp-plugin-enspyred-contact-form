@@ -117,7 +117,11 @@ export const useUniversalForm = () => {
         }
 
         // ReCaptcah: Grab Token
-        const spamResp = await spamBuster.getToken();
+        // executeRecaptcha can reject (blocked script, network, bad domain)
+        const spamResp = await spamBuster.getToken().catch((err) => ({
+            status: "error",
+            message: err?.message,
+        }));
         if (spamResp.status !== "success") {
             debugError(
                 "Unable to retrieve ReCaptcha token",
@@ -125,7 +129,7 @@ export const useUniversalForm = () => {
             );
             setGlobalMessage({
                 status: "error",
-                message: `Google ReCaptcha Failed. Please refresh the page and try again.`,
+                message: `Google ReCaptcha Failed. Please wait a moment and try again.`,
             });
             setFormStatus("errors");
             return false;

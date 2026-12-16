@@ -604,7 +604,8 @@ function email_validate_api_elements($apiElements, $reqFields) {
 
         // For file/image fields, check if they're required but no file was uploaded
         // The value for file fields will be the filename, or empty if no file
-        if (in_array($id, $reqFields) && empty($value)) {
+        // Not empty(): it treats an answer of "0" as missing
+        if (in_array($id, $reqFields) && trim((string) $value) === '') {
             if ($type === 'image' || $type === 'file') {
                 $errors[] = "Required file not uploaded: {$id}";
             } else {

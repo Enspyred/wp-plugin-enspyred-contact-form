@@ -27,6 +27,21 @@ axios.interceptors.request.use(
 axios.interceptors.response.use(
     (response) => response,
     (error) => {
+        // The nonce printed in the page expires after about a day (form left
+        // open, or page served from a cache). WordPress then rejects the request
+        // before our endpoint runs. The endpoints are public, so drop the stale
+        // nonce and retry once without it.
+        const { config } = error;
+        if (
+            error.response?.data?.code === "rest_cookie_invalid_nonce" &&
+            config?.headers?.["X-WP-Nonce"]
+        ) {
+            debugError("WordPress nonce expired - retrying without it");
+            window.ECF_DATA.nonce = "";
+            delete config.headers["X-WP-Nonce"];
+            return axios.request(config);
+        }
+
         // Enhanced error handling for WordPress REST API responses
         if (error.response?.status === 401) {
             debugError(

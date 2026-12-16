@@ -4,6 +4,9 @@ import styled from "styled-components";
 // compoents
 import ControlGroup from "../ControlGroup";
 
+// utils
+import { isRequired } from "@Core/components/Form/context/utils/isRequired.js";
+
 //styles
 import { sharedInputStyles } from "./styles";
 const InputStyled = styled.input`
@@ -18,6 +21,7 @@ export const Input = ({
     labelText,
     type = "text",
     placeholder,
+    rules,
 }) => {
     return (
         <InputStyled
@@ -27,6 +31,7 @@ export const Input = ({
             type={type}
             onChange={onChange}
             placeholder={placeholder || labelText}
+            aria-required={isRequired({ rules })}
         />
     );
 };
@@ -39,6 +44,7 @@ Input.propTypes = {
     labelText: PropTypes.string.isRequired,
     type: PropTypes.string,
     placeholder: PropTypes.string,
+    rules: PropTypes.arrayOf(PropTypes.string),
 };
 
 const ControlGroupInput = (props) => {

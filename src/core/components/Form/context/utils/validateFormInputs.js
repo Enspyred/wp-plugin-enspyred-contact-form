@@ -1,37 +1,47 @@
-import { isValidPhoneNumber } from "react-phone-number-input";
+import {
+    isSupportedCountry,
+    isValidPhoneNumber,
+    parsePhoneNumber,
+} from "react-phone-number-input";
 
 export const isEmailValid = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
 };
 
-export const validateFormControl = (control) => {
-    const { labelText, rules = [], value, type } = control;
-    let errorMessage = "";
-    let isValid = true;
+// `country` (e.g. "US") is optional; when set, the number must belong to it
+const isPhoneValid = (phone, country) => {
+    if (!isValidPhoneNumber(phone)) return false;
+    if (!country || !isSupportedCountry(country)) return true;
+    return parsePhoneNumber(phone)?.country === country;
+};
 
-    // Handle required validation for different types
-    if (rules.includes("required")) {
-        if (type === "checkbox") {
-            // For checkboxes, required means it must be checked (true)
-            if (value !== true) {
-                errorMessage = `${labelText} is required.`;
-                isValid = false;
-            }
-        } else {
-            // For other types, check if value is empty or has no length
-            if (!value || value.length === 0) {
-                errorMessage = `${labelText} is required.`;
-                isValid = false;
-            }
+// Matches the server, which trims values before checking they're filled in
+const isBlank = (value, type) => {
+    // For checkboxes, required means it must be checked (true)
+    if (type === "checkbox") return value !== true;
+    if (typeof value === "string") return value.trim() === "";
+    return !value || value.length === 0;
+};
+
+export const validateFormControl = (control) => {
+    const { labelText, rules = [], value, type, country } = control;
+    let errorMessage = "";
+
+    if (isBlank(value, type)) {
+        // Format rules don't apply to a blank optional field
+        if (rules.includes("required")) {
+            errorMessage = `${labelText} is required.`;
         }
-    } else if (rules.includes("email") && !isEmailValid(value)) {
+    } else if (rules.includes("email") && !isEmailValid(value.trim())) {
         errorMessage = `${labelText} is not a valid email.`;
-        isValid = false;
-    } else if (rules.includes("phone") && !isValidPhoneNumber(value)) {
-        errorMessage = `${labelText} is not a valid phone number.`;
-        isValid = false;
+    } else if (rules.includes("phone") && !isPhoneValid(value, country)) {
+        const kind =
+            country && isSupportedCountry(country) ? `${country} phone` : "phone";
+        errorMessage = `${labelText} is not a valid ${kind} number.`;
     }
+
+    const isValid = errorMessage === "";
 
     return {
         control: {

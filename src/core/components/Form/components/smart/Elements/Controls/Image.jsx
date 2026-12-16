@@ -31,7 +31,7 @@ const Image = ({ element, control }) => {
     // Pass error to ControlGroup via errorMessage prop
     const controlWithError = {
         ...control,
-        errorMessage: error,
+        errorMessage: error || control.errorMessage,
     };
 
     return <ImageControl {...controlWithError} onChange={onChange} />;

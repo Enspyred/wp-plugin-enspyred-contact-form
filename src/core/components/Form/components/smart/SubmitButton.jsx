@@ -35,32 +35,33 @@ const SubmitButton = () => {
         honeyPot: { isEmpty, isTestingHoneyPot },
     } = useUniversalForm();
 
-    const [buttonText, setButtonText] = useState(submitButtonText);
-    const [isDisabled, setIsDisabled] = useState(delaySubmitButton);
+    const [isDelaying, setIsDelaying] = useState(delaySubmitButton);
 
     useEffect(() => {
         if (delaySubmitButton) {
-            setTimeout(() => {
-                setIsDisabled(false);
+            const timer = setTimeout(() => {
+                setIsDelaying(false);
             }, SHOW_SUBMIT_BUTTON_DELAY);
+
+            return () => clearTimeout(timer);
         }
     }, []);
 
-    useEffect(() => {
-        if (!isEmpty) {
-            setButtonText("Invalid input detected");
-            if (!isTestingHoneyPot) {
-                setIsDisabled(true);
-            }
-        } else if (formStatus === "processing") {
-            setButtonText("Submitting...");
-            setIsDisabled(true);
-        } else if (delaySubmitButton && isDisabled) {
-            setButtonText("Please wait…");
-        } else {
-            setButtonText(submitButtonText);
-        }
-    }, [formStatus, isDisabled, isEmpty, submitButtonText, delaySubmitButton]);
+    // Derived on every render, never stored: once a failed submit leaves
+    // "processing", the button is usable again so the user can retry
+    let buttonText = submitButtonText;
+    let isDisabled = false;
+
+    if (!isEmpty) {
+        buttonText = "Invalid input detected";
+        isDisabled = !isTestingHoneyPot;
+    } else if (formStatus === "processing") {
+        buttonText = "Submitting...";
+        isDisabled = true;
+    } else if (isDelaying) {
+        buttonText = "Please wait…";
+        isDisabled = true;
+    }
 
     return (
         <SubmitButtonStyled $align={getFlexAlignment(submitButtonAlign)}>

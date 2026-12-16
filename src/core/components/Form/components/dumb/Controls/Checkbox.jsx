@@ -1,6 +1,12 @@
 import PropTypes from "prop-types";
 import styled from "styled-components";
 
+// components
+import RequiredMark from "../RequiredMark";
+
+// utils
+import { isRequired } from "@Core/components/Form/context/utils/isRequired.js";
+
 // styles
 const CheckboxContainer = styled.div`
     margin-bottom: 10px;
@@ -58,6 +64,7 @@ export const Checkbox = ({
     errorMessage,
     preText,
     postText,
+    rules,
 }) => {
     return (
         <CheckboxContainer>
@@ -74,8 +81,10 @@ export const Checkbox = ({
                     name={id}
                     checked={value || false}
                     onChange={onChange}
+                    aria-required={isRequired({ rules })}
                 />
                 <label htmlFor={id}>
+                    {isRequired({ rules }) && <RequiredMark />}
                     {dangerouslySetHTML ? (
                         <span dangerouslySetInnerHTML={{ __html: labelText }} />
                     ) : (
@@ -108,6 +117,7 @@ Checkbox.propTypes = {
     errorMessage: PropTypes.string,
     preText: PropTypes.string,
     postText: PropTypes.string,
+    rules: PropTypes.arrayOf(PropTypes.string),
 };
 
 const ControlGroupCheckbox = (props) => {

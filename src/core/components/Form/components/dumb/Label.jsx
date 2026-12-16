@@ -1,16 +1,12 @@
 import styled from "styled-components";
 import PropTypes from "prop-types";
 
+// components
+import RequiredMark from "./RequiredMark";
+
 // styles
 const LabelStyled = styled.label`
     margin: 0px;
-
-    .required {
-        color: #900;
-        font-size: 20px;
-        margin-right: 5px;
-        font-weight: normal;
-    }
 `;
 
 // component
@@ -22,7 +18,7 @@ const Label = ({
 }) => {
     return (
         <LabelStyled htmlFor={inputId}>
-            {isRequired && <span className="required">*</span>}
+            {isRequired && <RequiredMark />}
             {dangerouslySetHTML ? (
                 <span dangerouslySetInnerHTML={{ __html: labelText }} />
             ) : (

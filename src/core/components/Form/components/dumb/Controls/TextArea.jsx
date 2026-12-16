@@ -4,6 +4,9 @@ import styled from "styled-components";
 // compoents
 import ControlGroup from "../ControlGroup";
 
+// utils
+import { isRequired } from "@Core/components/Form/context/utils/isRequired.js";
+
 //styles
 import { sharedInputStyles } from "./styles";
 const TextAreaStyled = styled.textarea`
@@ -13,7 +16,7 @@ const TextAreaStyled = styled.textarea`
 `;
 
 // component
-export const TextArea = ({ value, onChange, id, labelText, placeholder }) => {
+export const TextArea = ({ value, onChange, id, labelText, placeholder, rules }) => {
     return (
         <TextAreaStyled
             id={id}
@@ -21,6 +24,7 @@ export const TextArea = ({ value, onChange, id, labelText, placeholder }) => {
             value={value}
             onChange={onChange}
             placeholder={placeholder || labelText}
+            aria-required={isRequired({ rules })}
         />
     );
 };
@@ -32,6 +36,7 @@ TextArea.propTypes = {
     id: PropTypes.string.isRequired,
     labelText: PropTypes.string.isRequired,
     placeholder: PropTypes.string,
+    rules: PropTypes.arrayOf(PropTypes.string),
 };
 
 const ControlGroupTextArea = (props) => {

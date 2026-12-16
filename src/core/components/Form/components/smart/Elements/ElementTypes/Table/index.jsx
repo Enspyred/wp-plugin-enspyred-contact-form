@@ -6,9 +6,11 @@ import { elementPropTypeShape } from "../../elementPropTypeShape";
 
 // context
 import { useUniversalForm } from "@Core/components/Form/context/useUniversalForm.js";
+import { isRequired } from "@Core/components/Form/context/utils/isRequired.js";
 
 // components
 import { Select } from "../../../../dumb/Controls/Select";
+import RequiredMark from "../../../../dumb/RequiredMark";
 
 // styles
 import { sharedInputStyles } from "../../../../dumb/Controls/styles";
@@ -64,6 +66,11 @@ const Table = ({ element }) => {
 
     if (!controls || !columns || !rows) return null;
 
+    // Row rules override column rules, so a column's own rules only apply
+    // when at least one row doesn't set its own
+    const isColumnRequired = (column) =>
+        isRequired(column) && rows.some((row) => row.rules === undefined);
+
     const getControl = (rowNum, columnKey) => {
         const controlId = `${element.id}-r${rowNum}-${columnKey}`;
         return controls.find((c) => c.id === controlId);
@@ -102,6 +109,7 @@ const Table = ({ element }) => {
                     type={column.type || "text"}
                     onChange={onChange}
                     placeholder={column.label}
+                    aria-required={isRequired(control)}
                 />
             );
         }
@@ -110,7 +118,9 @@ const Table = ({ element }) => {
             <td key={control.id}>
                 {CellComponent}
                 {control.errorMessage && (
-                    <ErrorMessage>{control.errorMessage}</ErrorMessage>
+                    <ErrorMessage className="form-error-message">
+                        {control.errorMessage}
+                    </ErrorMessage>
                 )}
             </td>
         );
@@ -122,7 +132,10 @@ const Table = ({ element }) => {
                 <tr>
                     <th>#</th>
                     {columns.map((col) => (
-                        <th key={col.key}>{col.label}</th>
+                        <th key={col.key}>
+                            {isColumnRequired(col) && <RequiredMark />}
+                            {col.label}
+                        </th>
                     ))}
                 </tr>
             </thead>
@@ -131,7 +144,10 @@ const Table = ({ element }) => {
                     const rowNum = rowIndex + 1;
                     return (
                         <tr key={rowNum}>
-                            <td>{row.label || rowNum}</td>
+                            <td>
+                                {isRequired(row) && <RequiredMark />}
+                                {row.label || rowNum}
+                            </td>
                             {columns.map((col) => renderCell(rowNum, col))}
                         </tr>
                     );

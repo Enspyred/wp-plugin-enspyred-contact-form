@@ -6,6 +6,7 @@ import Label from "./Label";
 
 // context
 import { useUniversalForm } from "@Core/components/Form/context/useUniversalForm.js";
+import { isRequired } from "@Core/components/Form/context/utils/isRequired.js";
 
 // styles
 const ControlGroupStyled = styled.div`
@@ -55,7 +56,7 @@ const ControlGroup = ({
     id,
     labelText,
     errorMessage = "",
-    isRequired = false,
+    rules,
     orientation,
     preText,
     postText,
@@ -71,7 +72,7 @@ const ControlGroup = ({
                 <Label
                     inputId={id}
                     labelText={labelText}
-                    isRequired={isRequired}
+                    isRequired={isRequired({ rules })}
                     dangerouslySetHTML={dangerouslySetHTML}
                 />
             </LabelWrapper>
@@ -109,7 +110,7 @@ ControlGroup.propTypes = {
     id: PropTypes.string.isRequired,
     labelText: PropTypes.string.isRequired,
     errorMessage: PropTypes.string,
-    isRequired: PropTypes.bool,
+    rules: PropTypes.arrayOf(PropTypes.string),
     orientation: PropTypes.oneOf(["side-by-side", "stacked"]),
     preText: PropTypes.string,
     postText: PropTypes.string,

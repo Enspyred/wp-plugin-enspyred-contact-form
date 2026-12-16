@@ -29,6 +29,7 @@
                 {
                     "id": "phone",
                     "type": "phone",
+                    "country": "US",
                     "labelText": "Cell Number(s)",
                     "testValue": "+16265904974",
                     "rules": [
@@ -58,6 +59,7 @@
                 {
                     "id": "vetPhone",
                     "type": "phone",
+                    "country": "US",
                     "labelText": "Veterinarian's Phone Number",
                     "testValue": "+13125551234",
                     "rules": [
@@ -77,6 +79,7 @@
                 {
                     "id": "emergencyPhone",
                     "type": "phone",
+                    "country": "US",
                     "labelText": "Emergency Contact Phone Number",
                     "testValue": "+16305559876",
                     "rules": [

@@ -4,6 +4,9 @@ src/
 .git/
 .github/
 
+# Packaging output (previous ZIPs)
+/dist/
+
 # Build configuration
 vite.config.js
 package.json

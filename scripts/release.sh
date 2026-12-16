@@ -72,6 +72,8 @@ echo -e "${GREEN}✓ Ready for ZIP creation${NC}"
 # Step 4: Create ZIP file
 echo -e "\n${BLUE}Step 4: Creating ZIP file...${NC}"
 cd ./dist
+# zip -r adds to an existing archive, so start fresh
+rm -f enspyred-contact-form.zip
 zip -r enspyred-contact-form.zip enspyred-contact-form -x "*.DS_Store"
 cd - > /dev/null
 echo -e "${GREEN}✓ ZIP file created: ./dist/enspyred-contact-form.zip${NC}"

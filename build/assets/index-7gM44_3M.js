@@ -108,7 +108,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     border-radius: 5px;
 `,ME=()=>{const{globalMessage:e}=St(),{status:n,message:a}=e;return n==="none"?null:K.jsx(_E,{$status:n,dangerouslySetInnerHTML:{__html:a}})},DE=we.form`
     max-width: ${({$maxWidth:e})=>e};
-`,mv=({children:e})=>{const{elements:n,onSubmit:a,formStatus:i,maxWidth:u}=St(),s=h=>{h.preventDefault(),a(n)};if(i==="submitted")return null;const f=u||"600px";return K.jsx(DE,{"data-version":"1.4.0",onSubmit:s,$maxWidth:f,children:e})};mv.propTypes={children:A.any};const PE=we.fieldset`
+`,mv=({children:e})=>{const{elements:n,onSubmit:a,formStatus:i,maxWidth:u}=St(),s=h=>{h.preventDefault(),a(n)};if(i==="submitted")return null;const f=u||"600px";return K.jsx(DE,{"data-version":"1.4.1",onSubmit:s,$maxWidth:f,children:e})};mv.propTypes={children:A.any};const PE=we.fieldset`
     ${({$isHidden:e})=>e&&"display: none;"}
 
     margin-bottom: 50px;
@@ -344,4 +344,4 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         box-sizing: border-box;
     }
 `,dR=e=>K.jsx(fR,{children:K.jsx(Ob,{...e})}),pR=async e=>{var n;try{return(await wr.get(`config?key=${encodeURIComponent(e)}`)).data}catch(a){throw new Error(`Config load failed (${((n=a.response)==null?void 0:n.status)||"network error"})`)}},Cg=()=>{document.querySelectorAll(".enspyred-plugin-contact-form").forEach(async n=>{if(n.__ecf_mounted)return;n.__ecf_mounted=!0;const a=n.dataset.ecfConfig||"default",i=n9.createRoot(n);i.render(K.jsx("div",{"aria-live":"polite",children:"Loading form…"}));try{const u=await pR(a),{globalSettings:s,formConfig:f}=u;_8({formConfig:f}),i.render(K.jsx(dR,{globalSettings:s,formConfig:f,formId:a}))}catch(u){Wr(u),i.render(K.jsxs("div",{"aria-live":"polite",style:{color:"crimson"},children:["Failed to load form config: ",a]}))}})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Cg):Cg();
-//# sourceMappingURL=index-CyKbGZ08.js.map
+//# sourceMappingURL=index-7gM44_3M.js.map
